@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terraza Olivo | Restaurante Mediterráneo y Menú Degustación en Madrid</title>
+    <meta name="description" content="Restaurante mediterráneo en Barrio de las Letras, Madrid (Calle del Olivar, 24). 9 mesas, menús degustación de 8 y 11 pases y bodega de temporada.">
+    <link rel="canonical" href="PENDIENTE DE CONFIRMAR">
+
+    <!-- Open Graph para compartir en redes y mensajería -->
+    <meta property="og:type" content="restaurant.restaurant">
+    <meta property="og:title" content="Terraza Olivo — Barrio de las Letras, Madrid">
+    <meta property="og:description" content="Menús degustación de 8 pases (115 €) y 11 pases (148 €), cocina de brasa y bodega. Reserva tu mesa.">
+    <meta property="og:url" content="PENDIENTE DE CONFIRMAR">
+    <meta property="og:image" content="PENDIENTE DE CONFIRMAR">
+
+    <!-- Tailwind CSS (en producción, compilar con Tailwind CLI o Vite en lugar de CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Serif fluida) & Plus Jakarta Sans (Sans limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Datos estructurados Schema.org / Restaurant -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Terraza Olivo",
+        "servesCuisine": "Alta cocina mediterránea",
+        "priceRange": "€€€",
+        "telephone": "+34 910 482 910",
+        "email": "reservas@terrazaolivo.es",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Calle del Olivar, 24",
+            "addressLocality": "Madrid",
+            "addressRegion": "Madrid",
+            "postalCode": "28012",
+            "addressCountry": "ES"
+        },
+        "openingHours": [
+            "We-Sa 13:30-15:30",
+            "We-Sa 20:30-22:30",
+            "Su 13:30-16:00"
+        ],
+        "acceptsReservations": "True"
+    }
+    </script>
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            light: '#F5F0E6',
+                            warm: '#EAE0D5',
+                            dark: '#DFD2C3'
+                        },
+                        wood: {
+                            dark: '#5C4033',
+                            medium: '#8C6239',
+                            soft: '#A67B5B'
+                        },
+                        olive: {
+                            dark: '#4A5D23',
+                            medium: '#6B8E23',
+                            muted: '#5D6E3B'
+                        },
+                        saffron: {
+                            DEFAULT: '#D4A338',
+                            hover: '#C29128'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    transitionTimingFunction: {
+                        'organic': 'cubic-bezier(0.22, 1, 0.36, 1)',
+                        'kowalski': 'cubic-bezier(0.32, 0.72, 0, 1)',
+                        'detent': 'cubic-bezier(0.2, 0.85, 0.28, 1)',
+                        'settle': 'cubic-bezier(0.19, 1, 0.22, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos personalizados para microinteracciones físicas, foco accesible y texturas -->
+    <style>
+        body {
+            background-color: #F5F0E6;
+            color: #5C4033;
+            overflow-x: hidden;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Foco visible con teclado en toda la interfaz */
+        :focus-visible {
+            outline: 3px solid #4A5D23;
+            outline-offset: 3px;
+        }
+
+        /* Alineación numérica disciplinada */
+        .num-tabular {
+            font-variant-numeric: tabular-nums lining-nums;
+        }
+
+        /* Textura sutil de papel artesanal y gres en el fondo */
+        .paper-texture {
+            background-image: radial-gradient(rgba(92, 64, 51, 0.045) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Línea capilar de progreso continuo */
+        #scroll-progress-bar {
+            transform-origin: 0% 50%;
+            transform: scaleX(0);
+            transition: transform 0.08s linear;
+        }
+
+        /* Botón con relleno líquido expansivo y detent físico al pulsar */
+        .btn-liquid {
+            --sheen-x: 50%;
+            --sheen-y: 50%;
+            --sheen-opacity: 0;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+                        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+                        border-color 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+            z-index: 1;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-liquid::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background-color: #4A5D23;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            transition: width 0.6s cubic-bezier(0.32, 0.72, 0, 1),
+                        height 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+            z-index: -1;
+        }
+
+        .btn-liquid::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                140px circle at var(--sheen-x) var(--sheen-y),
+                rgba(245, 240, 230, 0.28),
+                transparent 70%
+            );
+            opacity: var(--sheen-opacity);
+            transition: opacity 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @media (hover: hover) {
+            .btn-liquid:hover {
+                --sheen-opacity: 1;
+                color: #F5F0E6;
+                transform: translateY(-2px);
+                box-shadow: 0 12px 24px -8px rgba(74, 93, 35, 0.25);
+            }
+            .btn-liquid:hover::before {
+                width: 320%;
+                height: 320%;
+            }
+        }
+
+        .btn-liquid:active {
+            transform: translateY(0.5px) scale(0.98);
+            transition-duration: 0.14s;
+            box-shadow: 0 4px 10px -4px rgba(74, 93, 35, 0.22);
+        }
+
+        /* Variante secundaria de botón líquido en azafrán */
+        .btn-liquid-saffron::before {
+            background-color: #D4A338;
+        }
+        .btn-liquid-saffron::after {
+            background: radial-gradient(
+                140px circle at var(--sheen-x) var(--sheen-y),
+                rgba(255, 250, 235, 0.36),
+                transparent 70%
+            );
+        }
+        @media (hover: hover) {
+            .btn-liquid-saffron:hover {
+                color: #5C4033;
+                box-shadow: 0 12px 24px -8px rgba(212, 163, 56, 0.3);
+            }
+        }
+
+        /* Píldora compartida deslizante para filtros del menú */
+        #menu-filter-pill {
+            transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                        width 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                        height 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                        opacity 0.25s ease;
+            will-change: transform, width;
+        }
+
+        .menu-filter-btn {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.36s cubic-bezier(0.32, 0.72, 0, 1),
+                        border-color 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .menu-filter-btn:active {
+            transform: scale(0.98);
+            transition-duration: 0.12s;
+        }
+
+        /* Aparición orgánica garantizada */
+        .reveal-element {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-element.will-reveal {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        .reveal-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Elevación física suave en tarjetas con detent de presión */
+        .tactile-card {
+            --sheen-x: 50%;
+            --sheen-y: 50%;
+            --sheen-opacity: 0;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tactile-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                280px circle at var(--sheen-x) var(--sheen-y),
+                rgba(212, 163, 56, 0.08),
+                transparent 70%
+            );
+            opacity: var(--sheen-opacity);
+            transition: opacity 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+            pointer-events: none;
+        }
+
+        @media (hover: hover) {
+            .tactile-card:hover {
+                --sheen-opacity: 1;
+                transform: translateY(-5px);
+                box-shadow: 0 24px 48px -12px rgba(92, 64, 51, 0.14);
+            }
+        }
+
+        .tactile-card:active {
+            transform: translateY(-1px) scale(0.985);
+            transition-duration: 0.15s;
+        }
+
+        .tactile-card img {
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (hover: hover) {
+            .tactile-card:hover img {
+                transform: scale(1.035);
+            }
+        }
+
+        /* Tarjetas de platos con respuesta táctil mesurada */
+        .menu-item-card {
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+                        box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (hover: hover) {
+            .menu-item-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 14px 28px -14px rgba(92, 64, 51, 0.14);
+            }
+        }
+
+        .menu-item-card:active {
+            transform: translateY(0) scale(0.985);
+            transition-duration: 0.14s;
+        }
+
+        /* Modal con apertura pausada y sin rebotes bruscos */
+        .modal-backdrop-anim {
+            opacity: 0;
+            transition: opacity 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .modal-backdrop-anim.is-open {
+            opacity: 1;
+        }
+
+        .modal-panel-anim {
+            opacity: 0;
+            transform: translateY(16px) scale(0.975);
+            transition: opacity 0.42s cubic-bezier(0.32, 0.72, 0, 1),
+                        transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-panel-anim.is-open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Respeto estricto a preferencias de movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .reveal-element,
+            .reveal-element.will-reveal,
+            .reveal-element.is-visible {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .btn-liquid,
+            .btn-liquid::before,
+            .btn-liquid::after,
+            #menu-filter-pill,
+            .menu-filter-btn,
+            .tactile-card,
+            .tactile-card::after,
+            .tactile-card img,
+            .menu-item-card,
+            .modal-backdrop-anim,
+            .modal-panel-anim {
+                transition-duration: 0.01ms !important;
+            }
+            .btn-liquid:hover,
+            .btn-liquid:active,
+            .tactile-card:hover,
+            .tactile-card:active,
+            .menu-item-card:hover,
+            .menu-item-card:active,
+            .menu-filter-btn:active {
+                transform: none !important;
+            }
+        }
+
+        /* Custom scrollbar elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F0E6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8C6239;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5C4033;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-olive-dark selection:text-beige-light paper-texture pb-20 md:pb-0">
+
+    <!-- Navegación Flotante Minimalista (5 enlaces clave + vista previa opcional EN) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-700 ease-organic py-4 px-5 md:px-12 bg-beige-light/90 backdrop-blur-md border-b border-wood-medium/10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <!-- Logotipo Editorial -->
+            <a href="#inicio" class="group flex items-center gap-3 focus:outline-none min-h-[44px]">
+                <span class="w-2.5 h-2.5 rounded-full bg-olive-dark group-hover:bg-saffron transition-colors duration-500"></span>
+                <span class="font-serif text-2xl md:text-3xl tracking-wide text-wood-dark font-medium">
+                    Terraza <span class="italic text-olive-dark">Olivo</span>
+                </span>
+            </a>
+
+            <!-- Enlaces de navegación cortos (5 opciones) -->
+            <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-xs tracking-widest uppercase text-wood-dark/85 font-medium">
+                <a href="#filosofia" class="hover:text-olive-dark transition-colors duration-300 py-2">Filosofía</a>
+                <a href="#degustacion" class="hover:text-olive-dark transition-colors duration-300 py-2">Menú</a>
+                <a href="#materia" class="hover:text-olive-dark transition-colors duration-300 py-2">Materia</a>
+                <a href="#visitanos" class="hover:text-olive-dark transition-colors duration-300 py-2">Ubicación</a>
+                <button type="button" onclick="openReservationModal()" class="hover:text-olive-dark transition-colors duration-300 py-2 uppercase tracking-widest">Reservar</button>
+            </nav>
+
+            <!-- Botón de Reserva + nota/vista previa opcional de idioma EN -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="lang-preview-btn" onclick="toggleEnglishNote()" title="Opcional: activar versión completa en inglés cuando esté traducida" class="hidden sm:inline-flex items-center min-h-[44px] px-3.5 rounded-full border border-wood-medium/25 text-xs uppercase tracking-wider text-wood-dark/80 hover:border-olive-dark hover:text-olive-dark transition-colors">
+                    EN (Opcional)
+                </button>
+                <button type="button" onclick="openReservationModal()" class="btn-liquid min-h-[44px] px-6 py-2.5 rounded-full border border-olive-dark text-olive-dark text-xs md:text-sm uppercase tracking-widest font-medium">
+                    Reservar Mesa
+                </button>
+            </div>
+        </div>
+        <!-- Aviso opcional de versión en inglés -->
+        <div id="en-version-banner" class="hidden max-w-7xl mx-auto mt-2 px-4 py-2 rounded-xl bg-beige-warm border border-wood-medium/20 text-xs text-wood-dark flex items-center justify-between gap-4">
+            <span>Optional English version: full translated menus and booking flow are recommended once verified for international guests in Barrio de las Letras.</span>
+            <button type="button" onclick="toggleEnglishNote()" class="underline font-medium shrink-0">Cerrar</button>
+        </div>
+        <!-- Línea capilar de lectura continua -->
+        <div id="scroll-progress-bar" aria-hidden="true" class="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-olive-dark via-saffron to-wood-dark"></div>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL (HERO) -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-28 pb-20 px-6 md:px-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+            <!-- Columna Izquierda: Tipografía Serif Fluida Asimétrica -->
+            <div id="hero-text-column" class="lg:col-span-5 z-10 space-y-8 reveal-element is-visible">
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-beige-warm/90 border border-wood-medium/20">
+                    <span class="w-2 h-2 rounded-full bg-saffron"></span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-wood-dark font-medium">Barrio de las Letras · Madrid</span>
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.4rem] leading-[1.06] text-wood-dark font-normal tracking-tight">
+                    Restaurante mediterráneo y menú degustación en <span class="italic text-olive-dark font-medium">Madrid</span>.
+                </h1>
+
+                <p class="text-wood-dark/80 text-base md:text-lg leading-relaxed font-light max-w-md">
+                    Alta cocina de raíz con 9 mesas en Calle del Olivar, 24. Brasa lenta de olivo, despensa de temporada y vajilla de cerámica artesanal bajo luz natural.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center gap-5">
+                    <button type="button" onclick="openReservationModal()" class="btn-liquid btn-liquid-saffron min-h-[48px] bg-olive-dark text-beige-light px-8 py-4 rounded-full text-sm uppercase tracking-widest font-medium shadow-lg shadow-olive-dark/20">
+                        Reservar Mesa
+                    </button>
+                    <a href="#degustacion" class="group inline-flex items-center gap-2 min-h-[44px] text-sm uppercase tracking-widest text-wood-dark hover:text-olive-dark transition-colors duration-300 py-3 px-2">
+                        <span>Ver Menú y Alérgenos</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-500 ease-organic" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Datos clave con numeración tabular -->
+                <div class="pt-8 border-t border-wood-medium/20 flex items-center gap-8 text-xs text-wood-medium num-tabular">
+                    <div>
+                        <span class="block font-serif italic text-base text-wood-dark">8 y 11 Pases</span>
+                        <span>115 € · 148 €</span>
+                    </div>
+                    <div class="h-6 w-[1px] bg-wood-medium/20"></div>
+                    <div>
+                        <span class="block font-serif italic text-base text-wood-dark">9 Mesas</span>
+                        <span>Calle del Olivar, 24</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Fotografía Gastronómica 35mm con Enfoque Selectivo -->
+            <div class="lg:col-span-7 relative">
+                <div class="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-wood-dark/15 aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/4.3] bg-beige-warm border border-wood-medium/20">
+                    <img
+                        id="hero-parallax-img"
+                        src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=88"
+                        onerror="this.src='https://placehold.co/1200x1000/EAE0D5/5C4033?text=Terraza+Olivo+35mm'"
+                        alt="Plato mediterráneo servido en cerámica artesanal sobre mesa de madera con luz lateral en Terraza Olivo"
+                        class="w-full h-full object-cover object-center scale-105 will-change-transform"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-wood-dark/45 via-transparent to-transparent pointer-events-none"></div>
+
+                    <div class="absolute bottom-5 left-6 right-6 flex items-center justify-between text-beige-light/90 text-xs tracking-wider">
+                        <span class="bg-wood-dark/65 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-beige-light/20 num-tabular">
+                            Sustituir por foto real WebP · 35 mm · Luz Lateral
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Flotante Asimétrica Superpuesta -->
+                <div id="hero-floating-card" class="tactile-card mt-6 sm:mt-0 sm:absolute sm:-bottom-7 sm:-left-7 bg-beige-light/95 backdrop-blur-md p-6 sm:p-7 rounded-2xl shadow-xl border border-wood-medium/20 max-w-sm z-20 will-change-transform">
+                    <div class="flex items-center justify-between gap-4 mb-2">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-olive-dark font-semibold">Pase de Temporada</span>
+                        <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">115 € – 148 €</span>
+                    </div>
+                    <p class="font-serif text-xl sm:text-2xl text-wood-dark leading-snug mb-3">
+                        Puerro confitado a la brasa, azafrán y aceite de oliva virgen extra.
+                    </p>
+                    <button type="button" onclick="openReservationModalWithMenu('Menú Raíz (11 pases · 148 €)')" class="inline-flex items-center gap-2 min-h-[44px] text-xs uppercase tracking-widest text-olive-dark hover:text-wood-dark font-medium transition-colors">
+                        <span>Reservar este recorrido</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: FILOSOFÍA ASIMÉTRICA Y OFICIO -->
+    <section id="filosofia" class="py-24 md:py-36 px-6 md:px-12 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div class="lg:col-span-6 reveal-element">
+                <div class="tactile-card rounded-[2rem] overflow-hidden bg-beige-warm border border-wood-medium/15 shadow-lg shadow-wood-dark/5">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img
+                            data-scrub-speed="-0.04"
+                            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85"
+                            onerror="this.src='https://placehold.co/960x1200/EAE0D5/5C4033?text=Cocina+de+Origen'"
+                            alt="Ingredientes de temporada sobre cerámica y madera en la cocina de Terraza Olivo"
+                            class="w-full h-full object-cover scale-105 will-change-transform"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 lg:mt-16 space-y-7 reveal-element">
+                <span class="text-xs uppercase tracking-[0.25em] text-olive-dark font-semibold block">01 · Filosofía de Mesa</span>
+                <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-wood-dark font-normal leading-[1.08]">
+                    Cocina pausada, <span class="italic text-olive-dark">origen</span> sin artificios.
+                </h2>
+                <p class="text-wood-dark/80 text-base md:text-lg font-light leading-relaxed">
+                    En Terraza Olivo trabajamos con agricultores de secano, pequeños alfares y pescadores de bajura. Cada pase nace de la estacionalidad real: caldos claros, humos suaves de poda de olivo y acideces limpias.
+                </p>
+                <p class="text-wood-dark/75 text-base font-light leading-relaxed">
+                    Nuestra sala de 9 mesas en el Barrio de las Letras mantiene un ritmo sereno, con atención directa y adaptación de alergias e intolerancias con aviso previo.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                    <div class="p-6 rounded-2xl bg-beige-warm/70 border border-wood-medium/15">
+                        <span class="font-serif italic text-3xl text-olive-dark block mb-1 num-tabular">9 Mesas</span>
+                        <span class="text-xs uppercase tracking-widest text-wood-medium font-medium">Aforo íntimo en sala</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-beige-warm/70 border border-wood-medium/15">
+                        <span class="font-serif italic text-3xl text-wood-dark block mb-1 num-tabular">48 h Preaviso</span>
+                        <span class="text-xs uppercase tracking-widest text-wood-medium font-medium">Adaptación vegetal y alérgenos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: MENÚ DEGUSTACIÓN INTERACTIVO Y CARTA COMPLETA -->
+    <section id="degustacion" class="py-28 md:py-36 px-6 md:px-12 bg-beige-warm/60 border-y border-wood-medium/15">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal-element">
+                <span class="text-xs uppercase tracking-[0.25em] text-olive-dark font-medium block mb-3">02 · Propuesta Gastronómica</span>
+                <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-wood-dark font-normal mb-5">
+                    Menús y <span class="italic text-olive-dark">Carta de Temporada</span>
+                </h2>
+                <p class="text-wood-dark/80 font-light text-base leading-relaxed">
+                    Dos menús degustación de temporada y una carta con alérgenos visibles conforme al Reglamento (UE) 1169/2011.
+                </p>
+            </div>
+
+            <!-- Dos Modalidades de Menú Degustación Destacadas -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 reveal-element">
+                <!-- Modalidad 1: Menú Olivo -->
+                <div class="bg-beige-light rounded-3xl p-8 sm:p-10 border border-wood-medium/20 shadow-lg shadow-wood-dark/5 flex flex-col justify-between tactile-card">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 border-b border-wood-medium/15 pb-5 mb-6">
+                            <div>
+                                <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-olive-dark font-semibold mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-olive-dark"></span>
+                                    Recorrido Esencial
+                                </span>
+                                <h3 class="font-serif text-3xl sm:text-4xl text-wood-dark">Menú <span class="italic text-olive-dark">Olivo</span></h3>
+                                <p class="text-xs uppercase tracking-widest text-wood-medium mt-1 num-tabular">8 Pases · Duración aprox. 1h 45m</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="font-serif italic text-3xl sm:text-4xl text-wood-dark block num-tabular">115 €</span>
+                                <span class="text-[11px] text-wood-medium">Por comensal</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-wood-dark/80 font-light leading-relaxed mb-6">
+                            Lectura luminosa de nuestra despensa: aperturas herbáceas, producto de litoral, brasa suave de olivo y cierre dulce con miel de romero.
+                        </p>
+
+                        <p class="text-xs text-wood-medium mb-6">
+                            <strong>Alérgenos frecuentes:</strong> frutos de cáscara, sulfitos, lácteos, crustáceos y pescado (consultar detalle por pase).
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <span class="text-xs text-wood-medium italic font-serif text-base num-tabular">Armonía de 5 copas: +62 €</span>
+                        <button type="button" onclick="openReservationModalWithMenu('Menú Olivo (8 pases · 115 €)')" class="btn-liquid min-h-[44px] px-7 py-3.5 rounded-full bg-olive-dark text-beige-light text-xs uppercase tracking-widest font-medium shadow-md">
+                            Reservar Menú Olivo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modalidad 2: Menú Raíz -->
+                <div class="bg-wood-dark text-beige-light rounded-3xl p-8 sm:p-10 border border-saffron/30 shadow-xl shadow-wood-dark/15 flex flex-col justify-between tactile-card relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between gap-4 border-b border-beige-light/15 pb-5 mb-6">
+                            <div>
+                                <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-saffron font-semibold mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-saffron"></span>
+                                    Experiencia Completa
+                                </span>
+                                <h3 class="font-serif text-3xl sm:text-4xl text-beige-light">Menú <span class="italic text-saffron">Raíz</span></h3>
+                                <p class="text-xs uppercase tracking-widest text-beige-light/70 mt-1 num-tabular">11 Pases · Duración aprox. 2h 30m</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="font-serif italic text-3xl sm:text-4xl text-saffron block num-tabular">148 €</span>
+                                <span class="text-[11px] text-beige-light/70">Por comensal</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-beige-light/85 font-light leading-relaxed mb-6">
+                            Expresión profunda del territorio: pases adicionales de lonja y brasa, fondos de larga reducción y bocados de obrador propio.
+                        </p>
+
+                        <p class="text-xs text-beige-light/75 mb-6">
+                            <strong>Alérgenos frecuentes:</strong> frutos de cáscara, crustáceos, moluscos, pescado, lácteos y sulfitos.
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <span class="text-xs text-saffron/90 italic font-serif text-base num-tabular">Armonía de 8 copas: +88 €</span>
+                        <button type="button" onclick="openReservationModalWithMenu('Menú Raíz (11 pases · 148 €)')" class="btn-liquid btn-liquid-saffron min-h-[44px] px-7 py-3.5 rounded-full bg-saffron text-wood-dark text-xs uppercase tracking-widest font-semibold shadow-md">
+                            Reservar Menú Raíz
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leyenda de Indicadores y Alérgenos -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 px-2 reveal-element">
+                <div class="flex flex-wrap items-center gap-3 text-xs text-wood-dark/80">
+                    <span class="uppercase tracking-widest text-[11px] text-wood-medium font-semibold mr-1">Indicadores:</span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-beige-light border border-wood-medium/20">
+                        <span class="w-2 h-2 rounded-full bg-saffron"></span>
+                        Temporada
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-beige-light border border-wood-medium/20">
+                        <span class="w-2 h-2 rounded-full bg-olive-dark"></span>
+                        Apto / Opción Vegetal
+                    </span>
+                </div>
+                <span class="text-xs text-wood-medium italic font-serif text-sm">
+                    Posible traza cruzada en cocina; consulte al equipo de sala.
+                </span>
+            </div>
+
+            <!-- Filtros Interactivos con Píldora Deslizante Compartida -->
+            <div id="menu-filter-bar" role="tablist" aria-label="Filtrar platos y bodega por categoría" class="relative inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-3xl bg-beige-light/90 border border-wood-medium/20 shadow-sm mb-10 reveal-element">
+                <div id="menu-filter-pill" aria-hidden="true" class="absolute top-0 left-0 rounded-full bg-olive-dark shadow-sm pointer-events-none"></div>
+
+                <button type="button" data-filter="all" onclick="filterMenuCategory('all')" class="menu-filter-btn active min-h-[44px] px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium text-beige-light">
+                    Todo el Menú
+                </button>
+                <button type="button" data-filter="aperitivos-huerta" onclick="filterMenuCategory('aperitivos-huerta')" class="menu-filter-btn min-h-[44px] px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium text-wood-dark hover:text-olive-dark">
+                    Aperitivos y Huerta
+                </button>
+                <button type="button" data-filter="tierra-brasa" onclick="filterMenuCategory('tierra-brasa')" class="menu-filter-btn min-h-[44px] px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium text-wood-dark hover:text-olive-dark">
+                    Tierra y Brasa
+                </button>
+                <button type="button" data-filter="mar-costa" onclick="filterMenuCategory('mar-costa')" class="menu-filter-btn min-h-[44px] px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium text-wood-dark hover:text-olive-dark">
+                    Mar y Costa
+                </button>
+                <button type="button" data-filter="dulces-olivo" onclick="filterMenuCategory('dulces-olivo')" class="menu-filter-btn min-h-[44px] px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium text-wood-dark hover:text-olive-dark">
+                    Dulces de Olivo
+                </button>
+                <button type="button" data-filter="bodega-armonia" onclick="filterMenuCategory('bodega-armonia')" class="menu-filter-btn min-h-[44px] px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium text-wood-dark hover:text-olive-dark">
+                    Bodega y Armonía
+                </button>
+            </div>
+
+            <!-- Contenedor Principal de Platos Filtrables -->
+            <div id="dishes-grid-wrapper" class="bg-beige-light rounded-3xl p-7 sm:p-12 border border-wood-medium/15 shadow-xl shadow-wood-dark/5 reveal-element">
+                <div id="dishes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-opacity duration-300 ease-kowalski">
+
+                    <!-- APERITIVOS Y HUERTA -->
+                    <article data-category="aperitivos-huerta" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Aperitivos y Huerta</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-saffron/20 text-wood-dark font-medium">Temporada</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-olive-dark/15 text-olive-dark font-medium">Apto Vegetal</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Caldo Dashi de Oliva Verde y Almendra Tierna</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: frutos de cáscara (almendra)</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Infusión clara servida en gres crudo con textura sedosa y final ligeramente amargo de hoja de higuera.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Huerta · Gres torneado</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">18 €</span>
+                        </div>
+                    </article>
+
+                    <article data-category="aperitivos-huerta" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Aperitivos y Huerta</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-saffron/20 text-wood-dark font-medium">Temporada</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-olive-dark/15 text-olive-dark font-medium">Opción Vegetal</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Puerro Confitado a la Brasa y Azafrán</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: frutos de cáscara (avellana)</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Cocción lenta sobre rescoldo de olivo con interior tierno y contrastado con avellana tostada.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Brasa de olivo · Cerámica</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">24 €</span>
+                        </div>
+                    </article>
+
+                    <article data-category="aperitivos-huerta" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Aperitivos y Huerta</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-olive-dark/15 text-olive-dark font-medium">Apto Vegetal</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Cardo Blanco Encurtido y Pil-Pil de Romero</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: sulfitos (vinagre artesano)</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Textura crujiente con acidez limpia y emulsión aromática de monte bajo.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Despensa · Cerámica mate</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">21 €</span>
+                        </div>
+                    </article>
+
+                    <!-- MAR Y COSTA -->
+                    <article data-category="mar-costa" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Mar y Costa</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-saffron/20 text-wood-dark font-medium">Temporada</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Gamba Roja y Jugo de Cabezas Tostadas</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: crustáceos</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Sellado breve sobre hierro caliente con su esencia reducida y AOVE picual.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Lonja · Porcelana de gres</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">34 €</span>
+                        </div>
+                    </article>
+
+                    <article data-category="mar-costa" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Mar y Costa</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-saffron/20 text-wood-dark font-medium">Temporada</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Mero Negro Curado en Kombu e Hinojo Marino</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: pescado, lácteos</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Lomo cocinado con vapor suave, velouté de espinas asadas y toque cítrico de bergamota.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Costa · Cerámica esmaltada</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">38 €</span>
+                        </div>
+                    </article>
+
+                    <!-- TIERRA Y BRASA -->
+                    <article data-category="tierra-brasa" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Tierra y Brasa</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-saffron/20 text-wood-dark font-medium">Temporada</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Pichón Asado al Sarmiento y Chirivía</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: lácteos, sulfitos</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Piel crujiente y carne reposada en madera con crema de chirivía y jugo oscuro.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Sarmiento · Barro cocido</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">36 €</span>
+                        </div>
+                    </article>
+
+                    <article data-category="tierra-brasa" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Tierra y Brasa</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-saffron/20 text-wood-dark font-medium">Temporada</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Lomo de Ciervo a la Brasa y Mora Silvestre</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: frutos de cáscara (castaña)</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Marcado en parrilla viva de olivo con reducción de mora y castaña asada.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Brasa · Tabla de nogal</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">41 €</span>
+                        </div>
+                    </article>
+
+                    <!-- DULCES DE OLIVO -->
+                    <article data-category="dulces-olivo" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Dulces de Olivo</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-olive-dark/15 text-olive-dark font-medium">Apto Vegetal</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Miel de Romero, Polen y Helado de AOVE</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: gluten, huevo, polen apícola</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Bizcocho de aceite de oliva, panal crujiente y helado de cosecha temprana.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Obrador · Nogal tallado</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">16 €</span>
+                        </div>
+                    </article>
+
+                    <article data-category="dulces-olivo" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Dulces de Olivo</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-saffron/20 text-wood-dark font-medium">Temporada</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-olive-dark/15 text-olive-dark font-medium">Apto Vegetal</span>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Membrillo Asado al Azafrán y Requesón</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: lácteos, frutos de cáscara (pacana)</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Membrillo infusionado en azafrán con frescura láctea de requesón artesanal.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm">Huerta · Cerámica artesanal</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">17 €</span>
+                        </div>
+                    </article>
+
+                    <!-- BODEGA Y ARMONÍA -->
+                    <article data-category="bodega-armonia" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Bodega y Armonía</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-wood-medium/15 text-wood-dark font-medium">Maridaje Clásico</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Armonía Clásica de Parcela y Crianzas</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: sulfitos</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Selección de pequeños productores de baja intervención para brasa y litoral.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm num-tabular">5 copas (62 €) · 8 copas (88 €)</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">Desde 62 €</span>
+                        </div>
+                    </article>
+
+                    <article data-category="bodega-armonia" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Bodega y Armonía</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-olive-dark/15 text-olive-dark font-medium">Sin Alcohol</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-wood-dark">Armonía Botánica Sin Alcohol y Fermentos</h3>
+                            <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: sin alcohol · consultar infusiones</p>
+                            <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                Infusiones de hoja de olivo, kombuchas de fruta y tés ahumados elaborados en casa.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-wood-medium/10 flex items-center justify-between text-xs">
+                            <span class="text-wood-medium italic font-serif text-sm num-tabular">7 copas</span>
+                            <span class="font-serif italic text-xl text-wood-dark font-medium num-tabular">65 €</span>
+                        </div>
+                    </article>
+
+                    <article data-category="bodega-armonia" class="menu-item-card p-6 rounded-2xl bg-beige-warm/45 border border-wood-medium/15 hover:border-olive-dark/40 flex flex-col justify-between md:col-span-2">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-8">
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="text-[11px] uppercase tracking-[0.18em] text-wood-medium font-semibold">Bodega y Armonía</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-saffron/20 text-wood-dark font-medium">Cosecha Temprana</span>
+                                </div>
+                                <h3 class="font-serif text-2xl text-wood-dark">Vuelo de Aceites de Oliva Virgen Extra (AOVE)</h3>
+                                <p class="text-xs text-olive-dark font-medium mt-0.5">Alérgenos: gluten (pan de masa madre)</p>
+                                <p class="text-sm text-wood-dark/80 font-light leading-relaxed mt-3">
+                                    Cata guiada con tres variedades de cosecha temprana y pan cocido en horno de piedra.
+                                </p>
+                            </div>
+                            <div class="lg:col-span-4 lg:text-right border-t lg:border-t-0 lg:border-l border-wood-medium/15 pt-4 lg:pt-0 lg:pl-6 flex lg:flex-col items-center lg:items-end justify-between">
+                                <span class="text-xs text-wood-medium italic font-serif text-base num-tabular">3 variedades</span>
+                                <span class="font-serif italic text-2xl text-wood-dark font-medium mt-1 num-tabular">19 € / cata</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="mt-12 pt-6 border-t border-wood-medium/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-wood-medium italic font-serif text-base">
+                        Adaptamos pases a alergias o preferencias con 48 horas de antelación.
+                    </p>
+                    <button type="button" onclick="openReservationModal()" class="btn-liquid min-h-[44px] px-7 py-3 rounded-full bg-wood-dark text-beige-light text-xs uppercase tracking-widest font-medium shrink-0">
+                        Reservar Mesa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: GALERÍA SENSORIAL DE MATERIALES -->
+    <section id="materia" class="py-28 md:py-36 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-element">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-olive-dark font-medium block mb-3">03 · Tacto y Atmósfera</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-wood-dark font-normal">
+                        La belleza de lo <span class="italic text-wood-medium">imperfecto</span>.
+                    </h2>
+                </div>
+                <p class="text-wood-dark/80 max-w-md font-light text-base">
+                    Sustituir estas imágenes de referencia por fotografías reales del restaurante en formato WebP antes de publicar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-5 reveal-element">
+                    <div class="tactile-card rounded-3xl overflow-hidden bg-beige-warm border border-wood-medium/15">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img
+                                data-scrub-speed="-0.03"
+                                src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=900&q=85"
+                                onerror="this.src='https://placehold.co/800x1000/EAE0D5/5C4033?text=Ceramica+Artesanal'"
+                                alt="Cerámica artesanal con esmaltes naturales utilizada en Terraza Olivo"
+                                class="w-full h-full object-cover scale-105 will-change-transform"
+                            >
+                        </div>
+                        <div class="p-8">
+                            <span class="text-xs uppercase tracking-widest text-olive-dark font-medium">Alfarería Local</span>
+                            <h3 class="font-serif text-2xl text-wood-dark mt-1 mb-2">Gres y Esmaltes de Ceniza</h3>
+                            <p class="text-sm text-wood-dark/75 font-light leading-relaxed">
+                                Piezas de arcilla cocidas a alta temperatura con acabados orgánicos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4 md:mt-16 reveal-element">
+                    <div class="tactile-card rounded-3xl overflow-hidden bg-beige-warm border border-wood-medium/15">
+                        <div class="aspect-[4/4] overflow-hidden">
+                            <img
+                                data-scrub-speed="0.025"
+                                src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=85"
+                                onerror="this.src='https://placehold.co/800x800/8C6239/F5F0E6?text=Madera+Noble'"
+                                alt="Superficie de madera natural de sala en Terraza Olivo"
+                                class="w-full h-full object-cover scale-105 will-change-transform"
+                            >
+                        </div>
+                        <div class="p-8">
+                            <span class="text-xs uppercase tracking-widest text-olive-dark font-medium">Carpintería de Autor</span>
+                            <h3 class="font-serif text-2xl text-wood-dark mt-1 mb-2">Roble y Nogal Centenario</h3>
+                            <p class="text-sm text-wood-dark/75 font-light leading-relaxed">
+                                Mesas sin mantel con veta natural tratadas con cera de abeja.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 md:mt-6 reveal-element">
+                    <div class="tactile-card rounded-3xl overflow-hidden bg-wood-dark text-beige-light">
+                        <div class="aspect-[3/4] overflow-hidden">
+                            <img
+                                src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=85"
+                                onerror="this.src='https://placehold.co/600x800/5C4033/D4A338?text=AOVE+y+Azafran'"
+                                alt="Aceite de oliva virgen extra de cosecha temprana"
+                                class="w-full h-full object-cover opacity-90"
+                            >
+                        </div>
+                        <div class="p-7">
+                            <span class="text-xs uppercase tracking-widest text-saffron font-medium">Oro Líquido</span>
+                            <h3 class="font-serif text-2xl text-beige-light mt-1 mb-2">Cosecha Temprana</h3>
+                            <p class="text-sm text-beige-light/80 font-light leading-relaxed">
+                                Aceites de oliva virgen extra seleccionados para mesa y cocina.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER EDITORIAL EN TONOS MADERA PROFUNDA (Sin créditos de demo) -->
+    <footer id="visitanos" class="bg-wood-dark text-beige-light pt-24 pb-14 px-6 md:px-12 rounded-t-[2.5rem]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-beige-light/15">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="font-serif text-3xl md:text-4xl tracking-wide block">
+                        Terraza <span class="italic text-saffron">Olivo</span>
+                    </span>
+                    <p class="text-beige-light/75 font-light max-w-sm leading-relaxed text-sm">
+                        Restaurante de 9 mesas en el Barrio de las Letras, Madrid. Cocina mediterránea de temporada y bodega.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+                        <a href="https://maps.google.com/?q=Calle+del+Olivar+24+Madrid" target="_blank" rel="noopener noreferrer" class="underline text-saffron hover:text-beige-light">
+                            Abrir en Google Maps →
+                        </a>
+                        <span class="text-beige-light/40">·</span>
+                        <span class="text-beige-light/70">Instagram / Redes: PENDIENTE DE CONFIRMAR</span>
+                    </div>
+                    <div class="pt-1">
+                        <button type="button" onclick="openReservationModal()" class="btn-liquid btn-liquid-saffron min-h-[44px] border border-saffron text-saffron px-7 py-3 rounded-full text-xs uppercase tracking-widest font-medium">
+                            Solicitar Mesa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 space-y-4">
+                    <h2 class="text-xs uppercase tracking-[0.2em] text-saffron font-medium">Ubicación y Contacto</h2>
+                    <address class="not-italic text-sm text-beige-light/85 font-light leading-relaxed num-tabular space-y-1">
+                        <p>Calle del Olivar, 24<br>Barrio de las Letras, 28012<br>Madrid, España</p>
+                        <p class="pt-2">
+                            <a href="tel:+34910482910" class="underline hover:text-saffron">+34 910 482 910</a><br>
+                            <a href="mailto:reservas@terrazaolivo.es" class="underline hover:text-saffron">reservas@terrazaolivo.es</a>
+                        </p>
+                    </address>
+                    <div class="pt-2 rounded-2xl bg-beige-light/5 border border-beige-light/15 p-4 text-xs text-beige-light/75">
+                        Mapa interactivo: PENDIENTE DE CONFIRMAR (pegar aquí el iframe oficial de Google Maps tras verificar la ficha).
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 space-y-4">
+                    <h2 class="text-xs uppercase tracking-[0.2em] text-saffron font-medium">Horarios de Servicio</h2>
+                    <ul class="text-sm text-beige-light/85 font-light space-y-2 num-tabular">
+                        <li class="flex justify-between border-b border-beige-light/10 pb-2 gap-3">
+                            <span>Miércoles a Sábado</span>
+                            <span>13:30–15:30 · 20:30–22:30</span>
+                        </li>
+                        <li class="flex justify-between border-b border-beige-light/10 pb-2 gap-3">
+                            <span>Domingo</span>
+                            <span>13:30–16:00</span>
+                        </li>
+                        <li class="flex justify-between text-beige-light/50">
+                            <span>Lunes y Martes</span>
+                            <span>Cerrado</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-beige-light/60 gap-4">
+                <p class="num-tabular">© 2026 Terraza Olivo · PENDIENTE DE CONFIRMAR (razón social y CIF).</p>
+                <nav aria-label="Información legal" class="flex flex-wrap gap-5">
+                    <button type="button" onclick="openLegalModal('aviso')" class="hover:text-saffron underline">Aviso Legal</button>
+                    <button type="button" onclick="openLegalModal('privacidad')" class="hover:text-saffron underline">Política de Privacidad</button>
+                    <button type="button" onclick="openLegalModal('cookies')" class="hover:text-saffron underline">Política de Cookies</button>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BARRA FIJA INFERIOR EN MÓVIL (tel: + Reservar mesa, >= 44 px) -->
+    <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-beige-light/95 backdrop-blur-md border-t border-wood-medium/20 px-4 py-2.5 flex items-center gap-3 shadow-xl">
+        <a href="tel:+34910482910" class="flex-1 min-h-[44px] rounded-full border border-wood-dark/30 text-wood-dark text-xs uppercase tracking-wider font-medium flex items-center justify-center">
+            Llamar
+        </a>
+        <button type="button" onclick="openReservationModal()" class="flex-[1.5] min-h-[44px] rounded-full bg-olive-dark text-beige-light text-xs uppercase tracking-wider font-medium flex items-center justify-center">
+            Reservar Mesa
+        </button>
+    </div>
+
+    <!-- BANNER DE CONSENTIMIENTO DE COOKIES (Bloquea analítica hasta aceptar) -->
+    <div id="cookie-banner" role="dialog" aria-label="Configuración de cookies" class="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-40 bg-beige-light border border-wood-medium/25 rounded-2xl p-5 shadow-2xl hidden">
+        <p class="text-xs text-wood-dark leading-relaxed mb-3">
+            Utilizamos cookies técnicas necesarias. La analítica opcional (p. ej. Microsoft Clarity o Google Analytics) permanece desactivada salvo consentimiento.
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="setCookieConsent('accepted')" class="min-h-[44px] px-4 py-2 rounded-full bg-olive-dark text-beige-light text-xs uppercase tracking-wider font-medium">
+                Aceptar analítica
+            </button>
+            <button type="button" onclick="setCookieConsent('rejected')" class="min-h-[44px] px-4 py-2 rounded-full border border-wood-dark/30 text-wood-dark text-xs uppercase tracking-wider font-medium">
+                Solo necesarias
+            </button>
+            <button type="button" onclick="openLegalModal('cookies')" class="text-xs underline text-wood-medium ml-auto">
+                Ver política
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL INTERACTIVO DE RESERVA DE MESA (Envío real por fetch + errores aria-live) -->
+    <div id="reservation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="reservation-modal-title">
+        <div id="reservation-modal-backdrop" onclick="closeReservationModal()" class="modal-backdrop-anim absolute inset-0 bg-wood-dark/60 backdrop-blur-sm"></div>
+
+        <div id="reservation-modal-panel" class="modal-panel-anim relative w-full max-w-xl bg-beige-light rounded-3xl p-7 sm:p-10 shadow-2xl border border-wood-medium/20 max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeReservationModal()" aria-label="Cerrar ventana de reserva" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-beige-warm flex items-center justify-center text-wood-dark hover:bg-wood-dark hover:text-beige-light transition-colors duration-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div id="reservation-form-view">
+                <span class="text-xs uppercase tracking-[0.2em] text-olive-dark font-semibold block mb-2">Solicitud de Reserva</span>
+                <h3 id="reservation-modal-title" class="font-serif text-3xl sm:text-4xl text-wood-dark mb-2">Su mesa en <span class="italic text-olive-dark">Terraza Olivo</span></h3>
+                <p class="text-sm text-wood-dark/75 font-light mb-6">Sala de 9 mesas. Configure su proveedor real (Formspree, Web3Forms o Netlify Forms) o integre TheFork/CoverManager.</p>
+
+                <!-- Sustituye TU_CLAVE_AQUI y el endpoint antes de publicar -->
+                <form id="booking-form" action="https://api.web3forms.com/submit" method="POST" novalidate onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                    <input type="hidden" name="access_key" value="TU_CLAVE_AQUI">
+                    <input type="hidden" name="subject" value="Solicitud de reserva — Terraza Olivo">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-menu" class="block text-xs uppercase tracking-wider text-wood-dark/80 mb-1.5 font-medium">Modalidad</label>
+                            <select id="booking-menu" name="modalidad" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-beige-warm/70 border border-wood-medium/20 text-wood-dark text-sm">
+                                <option value="Menú Olivo (8 pases · 115 €)">Menú Olivo (8 pases · 115 €)</option>
+                                <option value="Menú Raíz (11 pases · 148 €)" selected>Menú Raíz (11 pases · 148 €)</option>
+                                <option value="Carta de Temporada y Bodega">Carta de Temporada y Bodega</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="booking-guests" class="block text-xs uppercase tracking-wider text-wood-dark/80 mb-1.5 font-medium">Comensales</label>
+                            <select id="booking-guests" name="comensales" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-beige-warm/70 border border-wood-medium/20 text-wood-dark text-sm">
+                                <option value="2">2 Personas</option>
+                                <option value="3">3 Personas</option>
+                                <option value="4">4 Personas</option>
+                                <option value="6">Mesa Privada (6 Personas)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-date" class="block text-xs uppercase tracking-wider text-wood-dark/80 mb-1.5 font-medium">Fecha *</label>
+                            <input type="date" id="booking-date" name="fecha" required class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-beige-warm/70 border border-wood-medium/20 text-wood-dark text-sm">
+                            <p id="err-booking-date" aria-live="polite" class="text-xs text-red-700 mt-1 hidden"></p>
+                        </div>
+                        <div>
+                            <label for="booking-time" class="block text-xs uppercase tracking-wider text-wood-dark/80 mb-1.5 font-medium">Turno *</label>
+                            <select id="booking-time" name="turno" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-beige-warm/70 border border-wood-medium/20 text-wood-dark text-sm num-tabular">
+                                <option value="13:30">13:30 (Mediodía)</option>
+                                <option value="14:30">14:30 (Mediodía)</option>
+                                <option value="20:30">20:30 (Noche)</option>
+                                <option value="21:30">21:30 (Noche)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-name" class="block text-xs uppercase tracking-wider text-wood-dark/80 mb-1.5 font-medium">Nombre completo *</label>
+                            <input type="text" id="booking-name" name="nombre" autocomplete="name" required placeholder="Ej. Elena Valdés" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-beige-warm/70 border border-wood-medium/20 text-wood-dark text-sm placeholder:text-wood-medium/50">
+                            <p id="err-booking-name" aria-live="polite" class="text-xs text-red-700 mt-1 hidden"></p>
+                        </div>
+                        <div>
+                            <label for="booking-phone" class="block text-xs uppercase tracking-wider text-wood-dark/80 mb-1.5 font-medium">Teléfono *</label>
+                            <input type="tel" id="booking-phone" name="telefono" inputmode="tel" autocomplete="tel" required placeholder="+34 600 000 000" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-beige-warm/70 border border-wood-medium/20 text-wood-dark text-sm placeholder:text-wood-medium/50">
+                            <p id="err-booking-phone" aria-live="polite" class="text-xs text-red-700 mt-1 hidden"></p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="booking-contact" class="block text-xs uppercase tracking-wider text-wood-dark/80 mb-1.5 font-medium">Correo electrónico *</label>
+                        <input type="email" id="booking-contact" name="email" inputmode="email" autocomplete="email" required placeholder="elena@correo.com" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-beige-warm/70 border border-wood-medium/20 text-wood-dark text-sm placeholder:text-wood-medium/50">
+                        <p id="err-booking-contact" aria-live="polite" class="text-xs text-red-700 mt-1 hidden"></p>
+                    </div>
+
+                    <div>
+                        <label for="booking-notes" class="block text-xs uppercase tracking-wider text-wood-dark/80 mb-1.5 font-medium">Alergias o preferencias (opcional)</label>
+                        <input type="text" id="booking-notes" name="alergias" placeholder="Maridaje sin alcohol, alergia a frutos secos..." class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-beige-warm/70 border border-wood-medium/20 text-wood-dark text-sm placeholder:text-wood-medium/50">
+                    </div>
+
+                    <div>
+                        <label for="booking-privacy" class="flex items-start gap-2.5 text-xs text-wood-dark/85 cursor-pointer">
+                            <input type="checkbox" id="booking-privacy" name="privacidad" required class="mt-0.5 w-4 h-4 accent-olive-dark">
+                            <span>Acepto la <button type="button" onclick="openLegalModal('privacidad')" class="underline text-olive-dark font-medium">Política de Privacidad</button> para gestionar mi solicitud de reserva. *</span>
+                        </label>
+                        <p id="err-booking-privacy" aria-live="polite" class="text-xs text-red-700 mt-1 hidden"></p>
+                    </div>
+
+                    <p id="booking-status" role="status" aria-live="polite" class="text-xs text-wood-dark/80"></p>
+
+                    <div class="pt-2">
+                        <button type="submit" id="booking-submit-btn" class="w-full min-h-[48px] btn-liquid btn-liquid-saffron bg-olive-dark text-beige-light py-4 rounded-full text-sm uppercase tracking-widest font-medium shadow-lg">
+                            Enviar Solicitud de Reserva
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="reservation-success-view" class="hidden text-center py-8 space-y-6">
+                <div class="w-16 h-16 rounded-full bg-olive-dark/10 text-olive-dark flex items-center justify-center mx-auto">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-xs uppercase tracking-[0.2em] text-saffron font-semibold">Solicitud Enviada</span>
+                    <h4 class="font-serif text-3xl sm:text-4xl text-wood-dark">Gracias, <span id="confirm-name" class="italic text-olive-dark"></span></h4>
+                    <p id="confirm-details" class="text-sm text-wood-dark/80 font-light max-w-md mx-auto leading-relaxed pt-2 num-tabular"></p>
+                </div>
+                <div class="pt-4">
+                    <button type="button" onclick="closeReservationModal()" class="btn-liquid min-h-[44px] px-8 py-3 rounded-full border border-wood-dark text-wood-dark text-xs uppercase tracking-widest font-medium">
+                        Volver a Terraza Olivo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LEGAL (Base orientativa para revisión profesional en España) -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+        <div onclick="closeLegalModal()" class="absolute inset-0 bg-wood-dark/60 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-xl bg-beige-light rounded-3xl p-7 sm:p-9 shadow-2xl border border-wood-medium/20 max-h-[85vh] overflow-y-auto">
+            <button type="button" onclick="closeLegalModal()" aria-label="Cerrar texto legal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-beige-warm text-wood-dark flex items-center justify-center">✕</button>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-olive-dark font-semibold block mb-1">Base Orientativa · Revisión Profesional Obligatoria</span>
+            <h3 id="legal-modal-title" class="font-serif text-3xl text-wood-dark mb-4">Aviso Legal</h3>
+            <div id="legal-modal-body" class="text-sm text-wood-dark/85 space-y-3 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- Lógica de Interactividad, Validación Real y Consentimiento -->
+    <script>
+        const legalTexts = {
+            aviso: {
+                title: 'Aviso Legal (Base Orientativa)',
+                body: `
+                    <p><strong>Titular:</strong> PENDIENTE DE CONFIRMAR (razón social, NIF/CIF y datos registrales).</p>
+                    <p><strong>Domicilio:</strong> Calle del Olivar, 24, 28012 Madrid, España.</p>
+                    <p><strong>Contacto:</strong> reservas@terrazaolivo.es · +34 910 482 910.</p>
+                    <p>Texto base orientativo sujeto a LSSI-CE; debe ser revisado por un profesional jurídico antes de publicar.</p>
+                `
+            },
+            privacidad: {
+                title: 'Política de Privacidad (Base Orientativa)',
+                body: `
+                    <p><strong>Responsable:</strong> PENDIENTE DE CONFIRMAR.</p>
+                    <p><strong>Finalidad:</strong> Gestionar solicitudes de reserva y consultas sobre alergias o intolerancias alimentarias.</p>
+                    <p><strong>Derechos:</strong> Acceso, rectificación, supresión, limitación y oposición escribiendo a reservas@terrazaolivo.es.</p>
+                    <p>Texto base orientativo conforme al RGPD; debe ser revisado por un profesional antes de publicar.</p>
+                `
+            },
+            cookies: {
+                title: 'Política de Cookies (Base Orientativa)',
+                body: `
+                    <p>Se emplean cookies o almacenamiento técnico necesarios para el funcionamiento básico del sitio.</p>
+                    <p>La analítica opcional (por ejemplo, Microsoft Clarity o Google Analytics) permanece bloqueada hasta que usted otorgue su consentimiento explícito.</p>
+                    <p>Texto base orientativo; debe ser revisado por un profesional antes de publicar.</p>
+                `
+            }
+        };
+
+        function positionMenuFilterPill(targetBtn, instant = false) {
+            const pill = document.getElementById('menu-filter-pill');
+            const bar = document.getElementById('menu-filter-bar');
+            if (!pill || !bar || !targetBtn) return;
+
+            if (instant) pill.style.transition = 'none';
+            pill.style.width = `${targetBtn.offsetWidth}px`;
+            pill.style.height = `${targetBtn.offsetHeight}px`;
+            pill.style.transform = `translate(${targetBtn.offsetLeft}px, ${targetBtn.offsetTop}px)`;
+            pill.style.opacity = '1';
+
+            if (instant) {
+                pill.offsetHeight;
+                pill.style.transition = '';
+            }
+        }
+
+        function toggleEnglishNote() {
+            const banner = document.getElementById('en-version-banner');
+            if (banner) banner.classList.toggle('hidden');
+        }
+
+        function setCookieConsent(choice) {
+            try { localStorage.setItem('terraza_olivo_cookie_consent', choice); } catch (e) {}
+            const banner = document.getElementById('cookie-banner');
+            if (banner) banner.classList.add('hidden');
+            if (choice === 'accepted') {
+                loadOptionalAnalytics();
+            }
+        }
+
+        function loadOptionalAnalytics() {
+            // Marcador seguro: cargar aquí Microsoft Clarity o Google Analytics solo tras consentimiento
+            const statusNode = document.getElementById('booking-status');
+            if (statusNode) statusNode.dataset.analyticsEnabled = 'true';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput) {
+                const now = new Date();
+                const tomorrow = new Date(now);
+                tomorrow.setDate(now.getDate() + 1);
+                dateInput.min = now.toISOString().split('T')[0];
+                dateInput.value = tomorrow.toISOString().split('T')[0];
+            }
+
+            const consent = (() => { try { return localStorage.getItem('terraza_olivo_cookie_consent'); } catch (e) { return null; } })();
+            if (!consent) {
+                const banner = document.getElementById('cookie-banner');
+                if (banner) banner.classList.remove('hidden');
+            } else if (consent === 'accepted') {
+                loadOptionalAnalytics();
+            }
+
+            const initialActiveFilter = document.querySelector('.menu-filter-btn.active');
+            if (initialActiveFilter) {
+                positionMenuFilterPill(initialActiveFilter, true);
+                window.addEventListener('resize', () => {
+                    const currentActive = document.querySelector('.menu-filter-btn.active');
+                    if (currentActive) positionMenuFilterPill(currentActive, true);
+                });
+            }
+
+            const heroImg = document.getElementById('hero-parallax-img');
+            const heroCard = document.getElementById('hero-floating-card');
+            const progressBar = document.getElementById('scroll-progress-bar');
+            const scrubImages = document.querySelectorAll('[data-scrub-speed]');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            let ticking = false;
+            function updateScrollCraft() {
+                const scrollY = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+
+                if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+
+                if (!prefersReducedMotion) {
+                    if (heroImg && scrollY < 950) {
+                        heroImg.style.transform = `scale(1.06) translateY(${Math.min(scrollY, 900) * 0.06}px)`;
+                    }
+                    if (heroCard && window.innerWidth >= 640 && scrollY < 950) {
+                        heroCard.style.transform = `translateY(${-scrollY * 0.025}px)`;
+                    }
+                    scrubImages.forEach(img => {
+                        const speed = parseFloat(img.getAttribute('data-scrub-speed') || '0');
+                        const rect = img.getBoundingClientRect();
+                        const centerDelta = (rect.top + rect.height / 2) - window.innerHeight / 2;
+                        img.style.transform = `scale(1.06) translateY(${centerDelta * speed}px)`;
+                    });
+                }
+                ticking = false;
+            }
+
+            updateScrollCraft();
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateScrollCraft);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            const revealElements = document.querySelectorAll('.reveal-element');
+            if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, idx) => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.transitionDelay = `${Math.min(idx * 70, 210)}ms`;
+                            entry.target.classList.remove('will-reveal');
+                            entry.target.classList.add('is-visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+                revealElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top > window.innerHeight * 0.92) {
+                        el.classList.add('will-reveal');
+                        revealObserver.observe(el);
+                    } else {
+                        el.classList.add('is-visible');
+                    }
+                });
+            }
+
+            if (!prefersReducedMotion) {
+                document.querySelectorAll('.btn-liquid, .tactile-card').forEach(target => {
+                    target.addEventListener('pointermove', (event) => {
+                        const rect = target.getBoundingClientRect();
+                        target.style.setProperty('--sheen-x', `${event.clientX - rect.left}px`);
+                        target.style.setProperty('--sheen-y', `${event.clientY - rect.top}px`);
+                    }, { passive: true });
+                });
+            }
+        });
+
+        function filterMenuCategory(category) {
+            const buttons = document.querySelectorAll('.menu-filter-btn');
+            const cards = document.querySelectorAll('.menu-item-card');
+            const grid = document.getElementById('dishes-grid');
+
+            buttons.forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === category;
+                if (isSelected) {
+                    btn.classList.add('active', 'text-beige-light');
+                    btn.classList.remove('text-wood-dark');
+                    positionMenuFilterPill(btn);
+                } else {
+                    btn.classList.remove('active', 'text-beige-light');
+                    btn.classList.add('text-wood-dark');
+                }
+            });
+
+            grid.style.opacity = '0.25';
+            setTimeout(() => {
+                cards.forEach(card => {
+                    const match = category === 'all' || card.getAttribute('data-category') === category;
+                    card.classList.toggle('hidden', !match);
+                    card.classList.toggle('flex', match);
+                });
+                requestAnimationFrame(() => { grid.style.opacity = '1'; });
+            }, 150);
+        }
+
+        function openReservationModal(selectedMenuLabel) {
+            const modal = document.getElementById('reservation-modal');
+            const backdrop = document.getElementById('reservation-modal-backdrop');
+            const panel = document.getElementById('reservation-modal-panel');
+            const formView = document.getElementById('reservation-form-view');
+            const successView = document.getElementById('reservation-success-view');
+            const menuSelect = document.getElementById('booking-menu');
+
+            if (selectedMenuLabel && menuSelect) {
+                const match = Array.from(menuSelect.options).find(opt => opt.value === selectedMenuLabel);
+                if (match) menuSelect.value = selectedMenuLabel;
+            }
+
+            formView.classList.remove('hidden');
+            successView.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                backdrop.classList.add('is-open');
+                panel.classList.add('is-open');
+            });
+        }
+
+        function openReservationModalWithMenu(menuLabel) {
+            openReservationModal(menuLabel);
+        }
+
+        function closeReservationModal() {
+            const modal = document.getElementById('reservation-modal');
+            const backdrop = document.getElementById('reservation-modal-backdrop');
+            const panel = document.getElementById('reservation-modal-panel');
+
+            backdrop.classList.remove('is-open');
+            panel.classList.remove('is-open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 340);
+        }
+
+        function openLegalModal(type) {
+            const item = legalTexts[type] || legalTexts.aviso;
+            const modal = document.getElementById('legal-modal');
+            document.getElementById('legal-modal-title').textContent = item.title;
+            document.getElementById('legal-modal-body').innerHTML = item.body;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setFieldError(id, message) {
+            const node = document.getElementById(id);
+            if (!node) return;
+            node.textContent = message;
+            node.classList.toggle('hidden', !message);
+        }
+
+        async function handleBookingSubmit(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const statusNode = document.getElementById('booking-status');
+            const submitBtn = document.getElementById('booking-submit-btn');
+
+            const name = document.getElementById('booking-name').value.trim();
+            const phone = document.getElementById('booking-phone').value.trim();
+            const email = document.getElementById('booking-contact').value.trim();
+            const dateRaw = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+            const guests = document.getElementById('booking-guests').value;
+            const menuChoice = document.getElementById('booking-menu').value;
+            const privacyChecked = document.getElementById('booking-privacy').checked;
+            const accessKey = form.querySelector('input[name="access_key"]')?.value || '';
+
+            setFieldError('err-booking-date', dateRaw ? '' : 'Seleccione una fecha.');
+            setFieldError('err-booking-name', name ? '' : 'Introduzca su nombre.');
+            setFieldError('err-booking-phone', phone.length >= 7 ? '' : 'Introduzca un teléfono válido.');
+            setFieldError('err-booking-contact', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Introduzca un correo válido.');
+            setFieldError('err-booking-privacy', privacyChecked ? '' : 'Debe aceptar la Política de Privacidad.');
+
+            if (!dateRaw || !name || phone.length < 7 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !privacyChecked) {
+                statusNode.textContent = 'Revise los campos marcados antes de enviar.';
+                return;
+            }
+
+            if (!accessKey || accessKey === 'TU_CLAVE_AQUI') {
+                statusNode.textContent = 'Pendiente de configurar TU_CLAVE_AQUI en el formulario antes de publicar. No se ha enviado ninguna reserva real.';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            statusNode.textContent = 'Enviando solicitud...';
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form)
+                });
+                if (!response.ok) throw new Error('Error de envío');
+
+                const dateObj = new Date(dateRaw + 'T00:00:00');
+                const formattedDate = dateObj.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+                document.getElementById('confirm-name').textContent = name.split(' ')[0];
+                document.getElementById('confirm-details').textContent =
+                    `Solicitud recibida para ${guests} comensales (${menuChoice}) el ${formattedDate} a las ${time} h. La confirmación definitiva llegará a ${email}.`;
+
+                document.getElementById('reservation-form-view').classList.add('hidden');
+                document.getElementById('reservation-success-view').classList.remove('hidden');
+                statusNode.textContent = '';
+            } catch (err) {
+                statusNode.textContent = 'No se pudo enviar la solicitud. Llame al +34 910 482 910.';
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
